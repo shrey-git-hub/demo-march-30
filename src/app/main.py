@@ -1,6 +1,9 @@
 from fastapi import FastAPI
+from app.config import Settings
 
-app = FastAPI()
+settings = Settings()
+
+app = FastAPI(title=settings.TITLE)
 
 @app.get("/")
 def read_root():
